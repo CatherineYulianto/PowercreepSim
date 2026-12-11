@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dp1vouhlctc6x" path="res://Scripts/start_screen.gd" id="1_i8r30"]
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_i8r30"]
+
 [node name="StartScreen" type="Control" unique_id=507465514]
 layout_mode = 3
 anchors_preset = 15
@@ -10,3 +12,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_i8r30")
+
+[node name="TitleEasterEgg" type="TextureButton" parent="." unique_id=1965882353]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_i8r30")

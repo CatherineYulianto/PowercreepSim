@@ -1,5 +1,6 @@
 extends Node
 
+var level_no = 1
 var Level1 :PackedScene = preload("res://Scenes/level_1.tscn")
 
 # Called when the node enters the scene tree for the first time.
