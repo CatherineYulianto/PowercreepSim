@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://drdrt8vvp0th8" path="res://Scenes/player.tscn" id="1_vk57k"]
 [ext_resource type="Script" uid="uid://c5g8ovp1n5hif" path="res://Scripts/level_1.gd" id="1_xfk5q"]
 [ext_resource type="Texture2D" uid="uid://dmwxwps4xr26p" path="res://Graphics/Backgrounds/Street_Lvl1.png" id="2_7p6j4"]
+[ext_resource type="PackedScene" uid="uid://cw80gou5e6li4" path="res://Scenes/thug.tscn" id="4_7p6j4"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vk57k"]
 distance = -192.0
@@ -14,6 +15,9 @@ distance = -576.0
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xfk5q"]
 normal = Vector2(-1, 0)
 distance = -577.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7p6j4"]
+size = Vector2(262, 602)
 
 [node name="Level1" type="Node2D" unique_id=1159790755]
 script = ExtResource("1_xfk5q")
@@ -44,5 +48,25 @@ shape = SubResource("WorldBoundaryShape2D_xfk5q")
 autostart = true
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=718962235]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=931358392]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=558680277]
+position = Vector2(447, 185)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPoints" unique_id=1303607174]
+position = Vector2(449, 149)
+
+[node name="PlayerSpawn" type="Marker2D" parent="SpawnPoints" unique_id=2098167500]
+position = Vector2(-491, 165)
+
+[node name="Thug" parent="." unique_id=1320220405 instance=ExtResource("4_7p6j4")]
+position = Vector2(451, 168)
+scale = Vector2(0.3, 0.3)
+
+[node name="HitArea2" type="Area2D" parent="Thug" unique_id=1243934494]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Thug/HitArea2" unique_id=2077257502]
+shape = SubResource("RectangleShape2D_7p6j4")
 
 [connection signal="timeout" from="RockThrown" to="." method="_on_rock_thrown_timeout"]

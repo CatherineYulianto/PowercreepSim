@@ -23,6 +23,7 @@ func _on_rock_thrown_timeout() -> void:
 	var thrown:= true
 	thrown = [true,false].pick_random()
 	if thrown:
-		print("thrown")
+		#print("thrown")
 		var rock = rock_scene.instantiate() as Area2D
+		rock.position = $SpawnPoints.get_children().pick_random().position
 		$Projectiles.add_child(rock)

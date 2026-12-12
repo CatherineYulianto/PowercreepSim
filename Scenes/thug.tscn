@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cw80gou5e6li4"]
+
+[ext_resource type="Texture2D" uid="uid://ddir7x74gqwo" path="res://Graphics/Hero/Untitled31_20261211131715.png" id="1_t3til"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1sodw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t3til")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t3til"]
+radius = 115.03912
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sodw"]
+size = Vector2(80, 328.5)
+
+[node name="Thug" type="StaticBody2D" unique_id=1045577734]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=347052891]
+sprite_frames = SubResource("SpriteFrames_1sodw")
+
+[node name="Label" type="Label" parent="." unique_id=2085286632]
+offset_left = -112.0
+offset_top = -407.0
+offset_right = 111.0
+offset_bottom = -294.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+text = "Lvl 1 
+Street Thug"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=483363799]
+position = Vector2(-2, -148)
+shape = SubResource("CircleShape2D_t3til")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2077260917]
+position = Vector2(0, 127.75)
+shape = SubResource("RectangleShape2D_1sodw")

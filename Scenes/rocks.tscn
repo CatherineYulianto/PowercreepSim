@@ -4,12 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://dvs1p5xc744gx" path="res://icon.svg" id="2_kh65r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1iyip"]
-radius = 56.0803
+radius = 18.681541
 
 [node name="Rocks" type="Area2D" unique_id=1081163557]
 script = ExtResource("1_1iyip")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=249964746]
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_kh65r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1694816726]
