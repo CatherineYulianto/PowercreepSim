@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cmeyjgb71gjix"]
 
-[ext_resource type="Script" uid="uid://gynjycxfmx86" path="res://Scenes/main.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://gynjycxfmx86" path="res://Scripts/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://bq633she1vota" path="res://Scenes/start_screen.tscn" id="2_bo1nx"]
 
 [node name="Main" type="Node" unique_id=126438675]

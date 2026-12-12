@@ -1,13 +1,13 @@
 extends CharacterBody2D
 
 
-const SPEED = 50.0
+const SPEED = 100.0
 const JUMP_VELOCITY = -400.0
 
 var direction2D:= Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
-	if Main.level_no == 1:
+	if true:
 		Move_1D(delta)
 	else:
 		Move_2D(delta)
@@ -25,7 +25,7 @@ func Move_1D(delta):
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("Left", "Right")
 	if direction:
-		velocity.x = direction * SPEED * delta
+		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
