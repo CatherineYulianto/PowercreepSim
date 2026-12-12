@@ -29,6 +29,6 @@ func Move_1D(delta):
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-func Move_2D(delta):
+func Move_2D(_delta):
 	direction2D = Input.get_vector("Left","Right","Up","Down")
 	velocity = direction2D * SPEED

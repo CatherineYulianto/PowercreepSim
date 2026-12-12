@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://cmeyjgb71gjix"]
 
 [ext_resource type="Script" uid="uid://gynjycxfmx86" path="res://Scripts/main.gd" id="1_jjgbg"]
+[ext_resource type="AudioStream" uid="uid://c6uad1s7tmhtq" path="res://Music/8 Bit Adventure - by David Renda.mp3" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://bq633she1vota" path="res://Scenes/start_screen.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://da1a6558pefhi" path="res://Scenes/transition_screen.tscn" id="4_jjvhh"]
 
 [node name="Main" type="Node" unique_id=126438675]
 script = ExtResource("1_jjgbg")
 
-[node name="StartScreen" parent="." unique_id=507465514 instance=ExtResource("2_bo1nx")]
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=509398242]
+stream = ExtResource("2_8gbba")
+volume_db = -10.0
+autoplay = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=509398242]
+[node name="CurrentScene" type="Node" parent="." unique_id=126476240]
+
+[node name="StartScreen" parent="CurrentScene" unique_id=507465514 instance=ExtResource("2_bo1nx")]
+
+[node name="TransitionScreen" parent="." unique_id=1913017956 instance=ExtResource("4_jjvhh")]

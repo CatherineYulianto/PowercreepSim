@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cw80gou5e6li4"]
 
 [ext_resource type="Texture2D" uid="uid://ddir7x74gqwo" path="res://Graphics/Hero/Untitled31_20261211131715.png" id="1_t3til"]
+[ext_resource type="FontFile" uid="uid://18uun6ju44bh" path="res://Fonts/Dogica/TTF/dogicapixel.ttf" id="2_d70tg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1sodw"]
 animations = [{
@@ -25,13 +26,15 @@ size = Vector2(80, 328.5)
 sprite_frames = SubResource("SpriteFrames_1sodw")
 
 [node name="Label" type="Label" parent="." unique_id=2085286632]
-offset_left = -112.0
-offset_top = -407.0
-offset_right = 111.0
-offset_bottom = -294.0
+offset_left = -172.0
+offset_top = -412.0
+offset_right = 183.0
+offset_bottom = -299.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 30
 theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_d70tg")
 theme_override_font_sizes/font_size = 40
 text = "Lvl 1 
 Street Thug"
