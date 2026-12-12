@@ -7,3 +7,5 @@
 script = ExtResource("1_jjgbg")
 
 [node name="StartScreen" parent="." unique_id=507465514 instance=ExtResource("2_bo1nx")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=509398242]

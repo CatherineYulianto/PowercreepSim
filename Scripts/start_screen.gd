@@ -6,7 +6,18 @@ var title_pressed := 0
 func _ready() -> void:
 	pass # Replace with function body.
 
+func _process(_delta: float) -> void:
+	if title_pressed == 11:
+		title_pressed = 0
+	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _on_start_pressed() -> void:
+	change_scene()
+
+func change_scene():
+	get_tree().change_scene_to_file("res://Scenes/level_1.tscn")
+
+
+func _on_title_easter_egg_pressed() -> void:
+	title_pressed += 1

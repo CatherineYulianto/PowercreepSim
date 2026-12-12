@@ -7,7 +7,7 @@ const JUMP_VELOCITY = -400.0
 var direction2D:= Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
-	if true:
+	if Main.level_no == 1:
 		Move_1D(delta)
 	else:
 		Move_2D(delta)
@@ -31,4 +31,4 @@ func Move_1D(delta):
 
 func Move_2D(delta):
 	direction2D = Input.get_vector("Left","Right","Up","Down")
-	velocity = direction2D * SPEED * delta
+	velocity = direction2D * SPEED
