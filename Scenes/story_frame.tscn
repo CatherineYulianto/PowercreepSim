@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://co1xmkvbwmfki"]
+
+[ext_resource type="Script" uid="uid://bge2p284sjof0" path="res://Scripts/story_frame.gd" id="1_kqrnv"]
+[ext_resource type="Texture2D" uid="uid://lu7nqqb4s5hr" path="res://Graphics/Backgrounds/TitleScreenBG.png" id="2_re503"]
+[ext_resource type="FontFile" uid="uid://b5eori7oqs2pe" path="res://Fonts/Dogica/TTF/dogica.ttf" id="3_re503"]
+
+[node name="StoryFrame" type="Node2D" unique_id=865287782]
+script = ExtResource("1_kqrnv")
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=537497045]
+texture = ExtResource("2_re503")
+
+[node name="Camera2D" type="Camera2D" parent="Frame" unique_id=1075523520]
+
+[node name="Panel" type="Panel" parent="." unique_id=1482982905]
+offset_left = -200.0
+offset_top = 201.0
+offset_right = 202.0
+offset_bottom = 241.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=243727345]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 12.0
+offset_right = 348.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("3_re503")
+text = "\"Space\" to continue"

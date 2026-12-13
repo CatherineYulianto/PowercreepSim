@@ -12,6 +12,7 @@ var thug_down := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#print(Main.level_no)
+	Main.can_move = true
 	thug_health.value = 110
 	pass # Replace with function body.
 
@@ -23,7 +24,7 @@ func _physics_process(_delta: float) -> void:
 		thug_health.value -= 22
 	if thug_health.value <= 0 and thug_down == false:
 		thug_down = true
-		Main.level_no = 2
+		Main.level_no = 0
 		emit_signal("beat_thug")
 
 func _on_rock_thrown_timeout() -> void:

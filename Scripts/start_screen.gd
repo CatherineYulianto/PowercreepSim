@@ -18,7 +18,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_start_pressed() -> void:
-	Main.level_no = 1
+	Main.level_no = 100
 	emit_signal("start_game")
 
 func change_scene():

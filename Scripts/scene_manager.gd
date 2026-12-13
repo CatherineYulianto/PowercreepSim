@@ -7,17 +7,21 @@ var transition_screen: PackedScene = preload("res://Scenes/transition_screen.tsc
 var Level1 :PackedScene = preload("res://Scenes/level_1.tscn")
 var Level2 :PackedScene = preload("res://Scenes/level_2.tscn")
 var Level3 :PackedScene = preload("res://Scenes/level_2.tscn") #replace with actual level 3 filee
+var storyFrames :PackedScene = preload("res://Scenes/story_frame.tscn")
 
 var level_no = Main.level_no
+var story_frame_no = Main.story_frame_no
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if is_instance_valid($CurrentScene/StartScreen):
-		$CurrentScene/StartScreen.connect("start_game", Lvl_transition)
+		$CurrentScene/StartScreen.connect("start_game",Lvl_transition)
 
 
 func _process(_delta: float) -> void:
 	level_no = Main.level_no
+	story_frame_no = Main.story_frame_no
+	print(level_no, story_frame_no)
 
 
 func fade_transition(lvl_setup):
@@ -26,16 +30,21 @@ func fade_transition(lvl_setup):
 	trans_animation.connect("transitioned", lvl_setup)
 	
 
+func Story_transtion():
+	fade_transition(story_frame_setup)
+
 func Lvl_transition():
 	print(level_no)
 	if level_no == 0:
-		fade_transition(Lvl1_setup)
+		fade_transition(story_frame_setup)
 	elif level_no == 1:
-		fade_transition(Lvl2_setup)
+		fade_transition(Lvl1_setup)
 	elif level_no == 2:
-		fade_transition(Lvl3_setup)
+		fade_transition(Lvl2_setup)
+		
 
 func Lvl1_setup():
+	
 	current_scene.get_child(0).free()
 	var load_level = Level1.instantiate() as Node2D
 	current_scene.add_child(load_level)
@@ -61,6 +70,14 @@ func Lvl3_setup():
 	load_level.connect("BeatJod", Lvl_transition)
 	$Transitions.get_child(0).queue_free()
 
+func story_frame_setup():
+	current_scene.get_child(0).queue_free()
+	var load_level = storyFrames.instantiate() as Node2D
+	current_scene.add_child(load_level)
+	load_level.connect("cont_story", Lvl_transition)
+	$Transitions.get_child(0).queue_free()
+
+
 func death_screen():
 	if level_no == 1:
 		print("died 1")
@@ -68,3 +85,7 @@ func death_screen():
 		print("died 2")
 	elif level_no == 3:
 		print("died3")
+
+
+func filler():
+	pass
