@@ -48,10 +48,10 @@ texture_hover = ExtResource("4_nqnrp")
 
 [node name="Start" type="TextureButton" parent="." unique_id=829646409]
 layout_mode = 0
-offset_left = 722.0
-offset_top = 139.00002
-offset_right = 1497.0
-offset_bottom = 529.0001
+offset_left = 709.0
+offset_top = 265.0
+offset_right = 1484.0
+offset_bottom = 655.0001
 scale = Vector2(0.4, 0.4)
 texture_normal = ExtResource("5_nqnrp")
 texture_pressed = ExtResource("6_5a7ho")
@@ -59,6 +59,7 @@ texture_hover = ExtResource("6_5a7ho")
 ignore_texture_size = true
 
 [node name="Menu" type="TextureButton" parent="." unique_id=2135542313]
+visible = false
 layout_mode = 0
 offset_left = 732.0
 offset_top = 326.0

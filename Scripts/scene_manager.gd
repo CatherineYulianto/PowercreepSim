@@ -50,6 +50,7 @@ func Lvl1_setup():
 	#print("error4")
 	current_scene.get_child(0).free()
 	var load_level = Level1.instantiate() as Node2D
+	load_level.position = Vector2(582,368)
 	current_scene.add_child(load_level)
 	load_level.connect("diedLvl1", death_screen)
 	load_level.connect("beat_thug", Lvl_transition)

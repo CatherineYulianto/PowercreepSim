@@ -1,12 +1,12 @@
 extends Node2D
 
-var grandma = preload("res://Graphics/Backgrounds/Street_Lvl1.png")
-var myFather = preload("res://Graphics/Backgrounds/TitleScreenBG.png")
-var beatUp = preload("res://Graphics/Backgrounds/Street_Lvl1.png")
-var encouragement = preload("res://Graphics/Backgrounds/Street_Lvl1.png")
-var victory = preload("res://Graphics/Backgrounds/Street_Lvl1.png")
+var grandma = preload("res://Graphics/Story Frames/grandma.png")
+var myFather = preload("res://Graphics/Story Frames/myFather.png")
+var beatUp = preload("res://Graphics/Story Frames/beatUp.png")
+var encouragement = preload("res://Graphics/Story Frames/encouragement.png")
+var victory = preload("res://Graphics/Story Frames/victory.png")
 
-var defeat = preload("res://Graphics/Backgrounds/Street_Lvl1.png")
+var defeat = preload("res://Graphics/Story Frames/defeat.png")
 
 var show_instructions := false
 var x := 0
@@ -39,7 +39,7 @@ func _process(_delta: float) -> void:
 			emit_signal("cont_story")
 	elif Main.story_frame_no == 2:
 		var scenes = [beatUp, encouragement]
-		if Input.is_action_pressed("Jump"):
+		if Input.is_action_just_pressed("Jump"):
 			if x < 2:
 				$Frame.texture = scenes[x]
 				x += 1

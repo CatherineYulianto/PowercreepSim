@@ -31,7 +31,9 @@ func _process(_delta: float) -> void:
 	camera_2d.zoom.y = 0.5 + ((power_meter.value/1100) * 0.5)
 	
 	if power_meter.value >= 1100:
-		emit_signal("poweredUp")
+		Main.story_frame_no = 3
+		if Main.story_frame_no == 3:
+			emit_signal("poweredUp")
 	
 	if power_meter.value == 0:
 		procrastination.set_paused(false)

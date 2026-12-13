@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c5g8ovp1n5hif" path="res://Scripts/level_1.gd" id="1_xfk5q"]
 [ext_resource type="Texture2D" uid="uid://dmwxwps4xr26p" path="res://Graphics/Backgrounds/Street_Lvl1.png" id="2_7p6j4"]
 [ext_resource type="PackedScene" uid="uid://cw80gou5e6li4" path="res://Scenes/thug.tscn" id="4_7p6j4"]
+[ext_resource type="FontFile" uid="uid://b5eori7oqs2pe" path="res://Fonts/Dogica/TTF/dogica.ttf" id="5_6444e"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vk57k"]
 distance = -192.0
@@ -88,5 +89,34 @@ theme_override_styles/background = SubResource("StyleBoxFlat_7p6j4")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6444e")
 max_value = 110.0
 show_percentage = false
+
+[node name="Panel" type="Panel" parent="." unique_id=952657235]
+offset_left = -183.0
+offset_top = -226.0
+offset_right = 186.0
+offset_bottom = -57.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=977310159]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -50.5
+offset_right = 62.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6444e")
+theme_override_font_sizes/font_size = 20
+text = "A  D
+<   >
+
+\"Space\" to Jump
+
+\"C\" to attack"
+horizontal_alignment = 1
 
 [connection signal="timeout" from="RockThrown" to="." method="_on_rock_thrown_timeout"]

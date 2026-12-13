@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qv67vlj7frya" path="res://Scenes/level_2.gd" id="1_smnlx"]
 [ext_resource type="Texture2D" uid="uid://dmwxwps4xr26p" path="res://Graphics/Backgrounds/Street_Lvl1.png" id="2_1q6tm"]
 [ext_resource type="PackedScene" uid="uid://drdrt8vvp0th8" path="res://Scenes/player.tscn" id="3_12fag"]
+[ext_resource type="FontFile" uid="uid://b5eori7oqs2pe" path="res://Fonts/Dogica/TTF/dogica.ttf" id="3_055b2"]
 [ext_resource type="Texture2D" uid="uid://brq4gff0cs4tb" path="res://Graphics/SFX/PowerUpAura1.png" id="3_cggpd"]
 [ext_resource type="Texture2D" uid="uid://dmxm2xo0qwrrr" path="res://Graphics/SFX/PowerUpAura2.png" id="4_055b2"]
 [ext_resource type="Texture2D" uid="uid://dpilmq5p0a5i8" path="res://Graphics/SFX/PowerUpAura3.png" id="5_2mgoq"]
@@ -51,6 +52,24 @@ grow_horizontal = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_smnlx")
 theme_override_styles/fill = SubResource("StyleBoxFlat_12fag")
 allow_greater = true
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1871481710]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_055b2")
+theme_override_font_sizes/font_size = 45
+text = "Spam \"space\" to power up!"
 
 [node name="Aura" type="AnimatedSprite2D" parent="." unique_id=998089289]
 position = Vector2(579, 343)

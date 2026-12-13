@@ -8,6 +8,7 @@ signal beat_thug
 var rock_scene: PackedScene = preload("res://Scenes/rocks.tscn")
 
 var thug_down := false
+var elapsedTime := 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,6 +28,8 @@ func _physics_process(_delta: float) -> void:
 	if thug_health.value <= 0 and thug_down == false:
 		thug_down = true
 		emit_signal("beat_thug")
+	if elapsedTime > 7:
+		$Panel.visible = false	
 
 func _on_rock_thrown_timeout() -> void:
 	var thrown:= true
@@ -37,6 +40,9 @@ func _on_rock_thrown_timeout() -> void:
 		rock.position = $SpawnPoints.get_children().pick_random().position
 		$Projectiles.add_child(rock)
 		rock.connect("body_entered", death_screen)
+	elapsedTime += 1
 
 func death_screen(_body):
-	emit_signal("diedLvl1")
+	print("died")
+	$Player.position = $PlayerSpawn.position
+	#emit_signal("diedLvl1")
