@@ -3,11 +3,13 @@ extends Node2D
 @onready var thug_health: ProgressBar = $Thug/ThugHealth
 
 signal diedLvl1
+signal beat_thug
 
 var rock_scene: PackedScene = preload("res://Scenes/rocks.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#print(Main.level_no)
 	thug_health.value = 110
 	pass # Replace with function body.
 
@@ -18,11 +20,8 @@ func _physics_process(_delta: float) -> void:
 	if in_range and Input.is_action_just_pressed("Attack"):
 		thug_health.value -= 10
 	if thug_health.value <= 0:
-		call_deferred("next_level")
-	
-
-func next_level():
-	get_tree().change_scene_to_file("res://Scenes/level_2.tscn")
+		Main.level_no = 2
+		emit_signal("beat_thug")
 
 
 func _on_rock_thrown_timeout() -> void:

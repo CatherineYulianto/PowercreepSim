@@ -1,0 +1,49 @@
+extends Node
+
+@onready var current_scene: Node = $CurrentScene
+
+var transition_screen: PackedScene = preload("res://Scenes/transition_screen.tscn")
+var Level1 :PackedScene = preload("res://Scenes/level_1.tscn")
+var Level2 :PackedScene = preload("res://Scenes/level_2.tscn")
+
+var level_no = Main.level_no
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if is_instance_valid($CurrentScene/StartScreen):
+		$CurrentScene/StartScreen.connect("start_game", Lvl_transition)
+		
+func fade_transition(lvl_setup):
+	var trans_animation = transition_screen.instantiate() as CanvasLayer
+	$Transitions.add_child(trans_animation)
+	trans_animation.connect("transitioned", lvl_setup)
+	
+
+func Lvl_transition():
+	print(level_no)
+	if level_no == 0:
+		fade_transition(Lvl1_setup)
+	elif level_no == 1:
+		fade_transition(Lvl2_setup)
+
+func Lvl1_setup():
+	current_scene.get_child(0).free()
+	var load_level = Level1.instantiate() as Node2D
+	current_scene.add_child(load_level)
+	load_level.connect("diedLvl1", death_screen)
+	load_level.connect("beat_thug", Lvl_transition)
+	$Transitions.queue_free()
+
+
+func Lvl2_setup():
+	current_scene.get_child(0).queue_free()
+	var load_level = Level2.instantiate() as Node2D
+	current_scene.add_child(load_level)
+	current_scene.connect("diedLvl2", death_screen)
+	$Transitions.queue_free()
+
+func death_screen():
+	if level_no == 1:
+		print("died 1")
+	elif level_no == 2:
+		print("died 2")

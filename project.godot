@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="PowercreepSimulator"
-run/main_scene="uid://cmeyjgb71gjix"
+run/main_scene="uid://d188byqhu471r"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 

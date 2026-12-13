@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d188byqhu471r"]
+
+[ext_resource type="Script" uid="uid://6bt3nhv8xjmn" path="res://Scripts/scene_manager.gd" id="1_8bihv"]
+[ext_resource type="PackedScene" uid="uid://bq633she1vota" path="res://Scenes/start_screen.tscn" id="2_w00xr"]
+
+[node name="SceneManager" type="Node" unique_id=1561426473]
+script = ExtResource("1_8bihv")
+
+[node name="CurrentScene" type="Node" parent="." unique_id=1285090056]
+
+[node name="StartScreen" parent="CurrentScene" unique_id=507465514 instance=ExtResource("2_w00xr")]
+
+[node name="Transitions" type="Node" parent="." unique_id=1336854702]

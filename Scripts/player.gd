@@ -7,10 +7,11 @@ const JUMP_VELOCITY = -900.0
 var direction2D:= Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
-	if Main.level_no == 1:
-		Move_1D(delta)
-	else:
-		Move_2D(delta)
+	if Main.can_move:
+		if Main.level_no == 1:
+			Move_1D(delta)
+		else:
+			Move_2D(delta)
 	move_and_slide()
 
 func Move_1D(delta):
