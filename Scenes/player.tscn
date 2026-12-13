@@ -6,6 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://eex5ccb65xum" path="res://Graphics/Hero/Untitled31_20261211131723.png" id="4_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://8eofi2bjtmpx" path="res://Graphics/Hero/Untitled31_20261211131726.png" id="5_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://des1ebn087sg3" path="res://Graphics/Hero/Untitled31_20261211131729.png" id="6_gymyn"]
+[ext_resource type="Texture2D" uid="uid://cx061p71eb4iw" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202731.png" id="7_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://g7k31q5itgkc" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202735.png" id="8_qqcod"]
+[ext_resource type="Texture2D" uid="uid://dy1so1v5j211r" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202739.png" id="9_igrcy"]
+[ext_resource type="Texture2D" uid="uid://dh120ok111275" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202742.png" id="10_fs7ks"]
+[ext_resource type="Texture2D" uid="uid://rmxdaiialnys" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202745.png" id="11_l6n3p"]
+[ext_resource type="Texture2D" uid="uid://dl8kylndwfnvv" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202748.png" id="12_olqyp"]
+[ext_resource type="Texture2D" uid="uid://kan0aupcx78u" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202751.png" id="13_wpjfl"]
+[ext_resource type="Texture2D" uid="uid://doe74na0016cn" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202754.png" id="14_bi64h"]
+[ext_resource type="Texture2D" uid="uid://oukvgccf8q1n" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202757.png" id="15_2ijsl"]
+[ext_resource type="Texture2D" uid="uid://crdbvvwinay50" path="res://Graphics/Hero/Power Up animation/Untitled31_20261213202800.png" id="16_p1odr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nvl01"]
 animations = [{
@@ -82,7 +92,37 @@ animations = [{
 "name": &"idle",
 "speed": 10.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_fd4e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qqcod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_igrcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_fs7ks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_l6n3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_olqyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wpjfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_bi64h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2ijsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_p1odr")
+}],
 "loop": true,
 "name": &"poweringUp",
 "speed": 5.0
@@ -102,6 +142,7 @@ script = ExtResource("1_x3wgy")
 sprite_frames = SubResource("SpriteFrames_nvl01")
 animation = &"poweringUp"
 autoplay = "idle"
+frame_progress = 0.23835467
 
 [node name="Body" type="CollisionShape2D" parent="." unique_id=952738469]
 position = Vector2(-4.5, 124.5)

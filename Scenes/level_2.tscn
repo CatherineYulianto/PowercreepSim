@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://qv67vlj7frya" path="res://Scenes/level_2.gd" id="1_smnlx"]
 [ext_resource type="Texture2D" uid="uid://dmwxwps4xr26p" path="res://Graphics/Backgrounds/Street_Lvl1.png" id="2_1q6tm"]
-[ext_resource type="Texture2D" uid="uid://dvs1p5xc744gx" path="res://icon.svg" id="2_12fag"]
 [ext_resource type="PackedScene" uid="uid://drdrt8vvp0th8" path="res://Scenes/player.tscn" id="3_12fag"]
+[ext_resource type="Texture2D" uid="uid://brq4gff0cs4tb" path="res://Graphics/SFX/PowerUpAura1.png" id="3_cggpd"]
+[ext_resource type="Texture2D" uid="uid://dmxm2xo0qwrrr" path="res://Graphics/SFX/PowerUpAura2.png" id="4_055b2"]
+[ext_resource type="Texture2D" uid="uid://dpilmq5p0a5i8" path="res://Graphics/SFX/PowerUpAura3.png" id="5_2mgoq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smnlx"]
 
@@ -14,7 +16,13 @@ bg_color = Color(0.05500003, 0.33, 0, 1)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_12fag")
+"texture": ExtResource("3_cggpd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_055b2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2mgoq")
 }],
 "loop": true,
 "name": &"default",
@@ -46,8 +54,9 @@ allow_greater = true
 
 [node name="Aura" type="AnimatedSprite2D" parent="." unique_id=998089289]
 position = Vector2(579, 343)
-scale = Vector2(2.9765625, 2.6171875)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_smnlx")
+autoplay = "default"
 
 [node name="Player" parent="." unique_id=1218912528 instance=ExtResource("3_12fag")]
 position = Vector2(577, 354)
