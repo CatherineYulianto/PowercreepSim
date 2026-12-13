@@ -4,8 +4,9 @@ signal transitioned
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$ColorRect.color = 00000000
 	transition()
-
+#
 
 func transition():
 	$AnimationPlayer.play("fade_to_black")
