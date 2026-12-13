@@ -21,7 +21,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	level_no = Main.level_no
 	story_frame_no = Main.story_frame_no
-	print(level_no, story_frame_no)
+	#print(level_no, story_frame_no)
 
 
 func fade_transition(lvl_setup):
@@ -37,14 +37,17 @@ func Lvl_transition():
 	print(level_no)
 	if level_no == 0:
 		fade_transition(story_frame_setup)
+		#print("error1")
 	elif level_no == 1:
 		fade_transition(Lvl1_setup)
+		#print("error2")
 	elif level_no == 2:
 		fade_transition(Lvl2_setup)
+		#print("error3")
 		
 
 func Lvl1_setup():
-	
+	#print("error4")
 	current_scene.get_child(0).free()
 	var load_level = Level1.instantiate() as Node2D
 	current_scene.add_child(load_level)
@@ -54,7 +57,7 @@ func Lvl1_setup():
 
 
 func Lvl2_setup():
-	print("hi")
+	#print("error5")
 	current_scene.get_child(0).queue_free()
 	var load_level = Level2.instantiate() as Node2D
 	current_scene.add_child(load_level)
@@ -62,15 +65,16 @@ func Lvl2_setup():
 	load_level.connect("poweredUp", Lvl_transition)
 	$Transitions.get_child(0).queue_free()
 
-func Lvl3_setup():
-	current_scene.get_child(0).queue_free()
-	var load_level = Level3.instantiate() as Node2D
-	current_scene.add_child(load_level)
-	load_level.connect("diedLvl3", death_screen)
-	load_level.connect("BeatJod", Lvl_transition)
-	$Transitions.get_child(0).queue_free()
+#func Lvl3_setup():
+	#current_scene.get_child(0).queue_free()
+	#var load_level = Level3.instantiate() as Node2D
+	#current_scene.add_child(load_level)
+	#load_level.connect("diedLvl3", death_screen)
+	#load_level.connect("BeatJod", Lvl_transition)
+	#$Transitions.get_child(0).queue_free()
 
 func story_frame_setup():
+	#print("error6")
 	current_scene.get_child(0).queue_free()
 	var load_level = storyFrames.instantiate() as Node2D
 	current_scene.add_child(load_level)
@@ -80,12 +84,6 @@ func story_frame_setup():
 
 func death_screen():
 	if level_no == 1:
-		print("died 1")
+		fade_transition(Lvl1_setup)
 	elif level_no == 2:
-		print("died 2")
-	elif level_no == 3:
-		print("died3")
-
-
-func filler():
-	pass
+		fade_transition(story_frame_setup)

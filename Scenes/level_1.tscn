@@ -69,7 +69,7 @@ position = Vector2(447, 185)
 position = Vector2(449, 149)
 
 [node name="Thug" parent="." unique_id=1320220405 instance=ExtResource("4_7p6j4")]
-position = Vector2(451, 168)
+position = Vector2(453, 160)
 scale = Vector2(0.3, 0.3)
 
 [node name="HitArea" type="Area2D" parent="Thug" unique_id=1243934494]

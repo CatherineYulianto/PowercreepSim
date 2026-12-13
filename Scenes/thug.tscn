@@ -1,17 +1,61 @@
 [gd_scene format=3 uid="uid://cw80gou5e6li4"]
 
-[ext_resource type="Texture2D" uid="uid://ddir7x74gqwo" path="res://Graphics/Hero/Untitled31_20261211131715.png" id="1_t3til"]
+[ext_resource type="Texture2D" uid="uid://b0onlghmyf0o0" path="res://Graphics/Thug/Untitled33_20261213230114.png" id="1_pgi0q"]
 [ext_resource type="FontFile" uid="uid://18uun6ju44bh" path="res://Fonts/Dogica/TTF/dogicapixel.ttf" id="2_d70tg"]
+[ext_resource type="Texture2D" uid="uid://dtmmm5bdaqw78" path="res://Graphics/Thug/Untitled33_20261213230117.png" id="2_gv5c1"]
+[ext_resource type="Texture2D" uid="uid://8p27usj3b4ku" path="res://Graphics/Thug/Untitled33_20261213230120.png" id="3_x0q4w"]
+[ext_resource type="Texture2D" uid="uid://c5q45f3j3a138" path="res://Graphics/Thug/Untitled33_20261213230123.png" id="4_6o05p"]
+[ext_resource type="Texture2D" uid="uid://hq7jf6ialn8p" path="res://Graphics/Thug/Untitled33_20261213230126.png" id="5_vw1wk"]
+[ext_resource type="Texture2D" uid="uid://xwaaa1blx21f" path="res://Graphics/Thug/Untitled33_20261213230129.png" id="6_wgqy4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1sodw"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_t3til")
+"texture": ExtResource("1_pgi0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gv5c1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x0q4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6o05p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vw1wk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wgqy4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vw1wk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6o05p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x0q4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gv5c1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_pgi0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_pgi0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_pgi0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_pgi0q")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d70tg"]
@@ -25,6 +69,7 @@ collision_layer = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=347052891]
 sprite_frames = SubResource("SpriteFrames_1sodw")
+frame_progress = 0.278333
 
 [node name="Label" type="Label" parent="." unique_id=2085286632]
 offset_left = -172.0

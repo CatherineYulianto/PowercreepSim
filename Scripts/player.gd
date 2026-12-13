@@ -8,12 +8,10 @@ var direction2D:= Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
 	if Main.can_move:
-		if Main.level_no == 1:
-			Move_1D(delta)
-		else:
-			Move_2D(delta)
+		Move_1D(delta)
 		if Input.is_action_pressed("Attack"):
 			$AnimatedSprite2D.play("attack")
+			$AnimatedSprite2D.flip_h = position.x > 480
 	move_and_slide()
 
 func Move_1D(delta):

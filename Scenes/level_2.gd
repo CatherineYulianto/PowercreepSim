@@ -12,6 +12,7 @@ signal diedLvl2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Main.can_move = false
+	Main.level_no = 0
 	$Player/AnimatedSprite2D.animation = "poweringUp"
 	pass # Replace with function body.
 
@@ -37,8 +38,11 @@ func _process(_delta: float) -> void:
 	else:
 		procrastination.start()
 		procrastination.set_paused(true)
+	
+	if Main.level_no == 2:
+		emit_signal("diedLvl2")
 
 
 func _on_procrastination_timeout() -> void:
-	print("we aint got all day")
-	emit_signal("diedLvl2")
+	Main.level_no = 2
+	Main.story_frame_no = 100
