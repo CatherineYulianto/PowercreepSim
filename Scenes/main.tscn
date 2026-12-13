@@ -18,3 +18,4 @@ autoplay = true
 [node name="StartScreen" parent="CurrentScene" unique_id=507465514 instance=ExtResource("2_bo1nx")]
 
 [node name="TransitionScreen" parent="." unique_id=1913017956 instance=ExtResource("4_jjvhh")]
+visible = false

@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 100.0
-const JUMP_VELOCITY = -500.0
+const JUMP_VELOCITY = -900.0
 
 var direction2D:= Vector2.ZERO
 

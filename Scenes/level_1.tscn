@@ -17,7 +17,13 @@ normal = Vector2(-1, 0)
 distance = -577.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7p6j4"]
-size = Vector2(262, 602)
+size = Vector2(416.66638, 674.33325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7p6j4"]
+bg_color = Color(0.42, 0.42, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6444e"]
+bg_color = Color(0.5, 0, 0, 1)
 
 [node name="Level1" type="Node2D" unique_id=1159790755]
 script = ExtResource("1_xfk5q")
@@ -32,22 +38,27 @@ texture = ExtResource("2_7p6j4")
 position = Vector2(-489, 165)
 scale = Vector2(0.3, 0.3)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1666464791]
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1666464791]
+collision_layer = 8
+collision_mask = 0
 
-[node name="Floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=873279511]
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=873279511]
 position = Vector2(-481, 66)
 shape = SubResource("WorldBoundaryShape2D_vk57k")
 
-[node name="Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=41658643]
+[node name="Wall" type="CollisionShape2D" parent="Borders" unique_id=41658643]
 shape = SubResource("WorldBoundaryShape2D_8ffim")
 
-[node name="Wall2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1806036615]
+[node name="Wall2" type="CollisionShape2D" parent="Borders" unique_id=1806036615]
 shape = SubResource("WorldBoundaryShape2D_xfk5q")
 
 [node name="RockThrown" type="Timer" parent="." unique_id=1760966390]
 autostart = true
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=718962235]
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=2098167500]
+position = Vector2(-491, 165)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=931358392]
 
@@ -57,16 +68,25 @@ position = Vector2(447, 185)
 [node name="Marker2D2" type="Marker2D" parent="SpawnPoints" unique_id=1303607174]
 position = Vector2(449, 149)
 
-[node name="PlayerSpawn" type="Marker2D" parent="SpawnPoints" unique_id=2098167500]
-position = Vector2(-491, 165)
-
 [node name="Thug" parent="." unique_id=1320220405 instance=ExtResource("4_7p6j4")]
 position = Vector2(451, 168)
 scale = Vector2(0.3, 0.3)
 
-[node name="HitArea2" type="Area2D" parent="Thug" unique_id=1243934494]
+[node name="HitArea" type="Area2D" parent="Thug" unique_id=1243934494]
+collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Thug/HitArea2" unique_id=2077257502]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Thug/HitArea" unique_id=2077257502]
+position = Vector2(-4.999756, -36.166748)
 shape = SubResource("RectangleShape2D_7p6j4")
+
+[node name="ThugHealth" type="ProgressBar" parent="Thug" unique_id=653637340]
+offset_left = -136.0
+offset_top = -475.0
+offset_right = 136.0
+offset_bottom = -448.0
+theme_override_styles/background = SubResource("StyleBoxFlat_7p6j4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6444e")
+max_value = 110.0
+show_percentage = false
 
 [connection signal="timeout" from="RockThrown" to="." method="_on_rock_thrown_timeout"]

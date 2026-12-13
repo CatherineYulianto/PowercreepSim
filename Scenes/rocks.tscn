@@ -1,17 +1,22 @@
 [gd_scene format=3 uid="uid://c4i2ndtwfpngg"]
 
 [ext_resource type="Script" uid="uid://bqose4ehb2nlg" path="res://Scripts/rocks.gd" id="1_1iyip"]
-[ext_resource type="Texture2D" uid="uid://dvs1p5xc744gx" path="res://icon.svg" id="2_kh65r"]
+[ext_resource type="Texture2D" uid="uid://yutotwch6osp" path="res://Graphics/Projectiles/Rock1.png" id="2_kh65r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1iyip"]
-radius = 18.681541
+radius = 35.17101
 
 [node name="Rocks" type="Area2D" unique_id=1081163557]
+collision_layer = 2
 script = ExtResource("1_1iyip")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=249964746]
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_kh65r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1694816726]
 shape = SubResource("CircleShape2D_1iyip")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=401599956]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

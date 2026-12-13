@@ -14,13 +14,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_t3til"]
-radius = 115.03912
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d70tg"]
+size = Vector2(71, 335)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sodw"]
-size = Vector2(80, 328.5)
+[sub_resource type="CircleShape2D" id="CircleShape2D_tkiwy"]
+radius = 110.909874
 
-[node name="Thug" type="StaticBody2D" unique_id=1045577734]
+[node name="Thug" type="StaticBody2D" unique_id=723234521]
+collision_layer = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=347052891]
 sprite_frames = SubResource("SpriteFrames_1sodw")
@@ -40,10 +41,10 @@ text = "Lvl 1
 Street Thug"
 horizontal_alignment = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=483363799]
-position = Vector2(-2, -148)
-shape = SubResource("CircleShape2D_t3til")
+[node name="Body" type="CollisionShape2D" parent="." unique_id=1174654643]
+position = Vector2(-4.5, 124.5)
+shape = SubResource("RectangleShape2D_d70tg")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2077260917]
-position = Vector2(0, 127.75)
-shape = SubResource("RectangleShape2D_1sodw")
+[node name="head" type="CollisionShape2D" parent="." unique_id=1419339005]
+position = Vector2(1, -143)
+shape = SubResource("CircleShape2D_tkiwy")

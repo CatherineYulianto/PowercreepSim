@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="PowercreepSimulator"
-run/main_scene="uid://bq633she1vota"
+run/main_scene="uid://cmeyjgb71gjix"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -56,10 +56,17 @@ Down={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Player"
+2d_physics/layer_2="Projectiles"
+2d_physics/layer_3="Enemy"
+2d_physics/layer_4="Background"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
-2d/default_gravity=700.0
+2d/default_gravity=2090.7520000000004
 
 [rendering]
 
