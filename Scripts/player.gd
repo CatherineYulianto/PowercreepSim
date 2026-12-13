@@ -12,6 +12,8 @@ func _physics_process(delta: float) -> void:
 			Move_1D(delta)
 		else:
 			Move_2D(delta)
+		if Input.is_action_pressed("Attack"):
+			$AnimatedSprite2D.play("attack")
 	move_and_slide()
 
 func Move_1D(delta):

@@ -11,11 +11,13 @@ signal diedLvl2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Main.can_move = false
+	$Player/AnimatedSprite2D.animation = "poweringUp"
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
 	if power_meter.value < 1100:
 		if Input.is_action_just_pressed("Jump"):

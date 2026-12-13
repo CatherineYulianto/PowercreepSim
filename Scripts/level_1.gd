@@ -7,6 +7,8 @@ signal beat_thug
 
 var rock_scene: PackedScene = preload("res://Scenes/rocks.tscn")
 
+var thug_down := false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#print(Main.level_no)
@@ -18,11 +20,11 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	var in_range = $Thug/HitArea.overlaps_body($Player)
 	if in_range and Input.is_action_just_pressed("Attack"):
-		thug_health.value -= 10
-	if thug_health.value <= 0:
+		thug_health.value -= 22
+	if thug_health.value <= 0 and thug_down == false:
+		thug_down = true
 		Main.level_no = 2
 		emit_signal("beat_thug")
-
 
 func _on_rock_thrown_timeout() -> void:
 	var thrown:= true

@@ -24,7 +24,7 @@ animations = [{
 [node name="level_2" type="Node2D" unique_id=1586405429]
 script = ExtResource("1_smnlx")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26575813]
+[node name="BackGround" type="Sprite2D" parent="." unique_id=26575813]
 position = Vector2(604, -33)
 scale = Vector2(1.3169922, 1.4416667)
 texture = ExtResource("2_1q6tm")

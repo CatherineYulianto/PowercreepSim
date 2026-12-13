@@ -14,7 +14,12 @@ var level_no = Main.level_no
 func _ready() -> void:
 	if is_instance_valid($CurrentScene/StartScreen):
 		$CurrentScene/StartScreen.connect("start_game", Lvl_transition)
-		
+
+
+func _process(_delta: float) -> void:
+	level_no = Main.level_no
+
+
 func fade_transition(lvl_setup):
 	var trans_animation = transition_screen.instantiate() as CanvasLayer
 	$Transitions.add_child(trans_animation)
@@ -40,19 +45,20 @@ func Lvl1_setup():
 
 
 func Lvl2_setup():
+	print("hi")
 	current_scene.get_child(0).queue_free()
 	var load_level = Level2.instantiate() as Node2D
 	current_scene.add_child(load_level)
-	current_scene.connect("diedLvl2", death_screen)
-	current_scene.connect("poweredUp", Lvl_transition)
+	load_level.connect("diedLvl2", death_screen)
+	load_level.connect("poweredUp", Lvl_transition)
 	$Transitions.get_child(0).queue_free()
 
 func Lvl3_setup():
 	current_scene.get_child(0).queue_free()
 	var load_level = Level3.instantiate() as Node2D
 	current_scene.add_child(load_level)
-	current_scene.connect("diedLvl3", death_screen)
-	current_scene.connect("BeatJod", Lvl_transition)
+	load_level.connect("diedLvl3", death_screen)
+	load_level.connect("BeatJod", Lvl_transition)
 	$Transitions.get_child(0).queue_free()
 
 func death_screen():

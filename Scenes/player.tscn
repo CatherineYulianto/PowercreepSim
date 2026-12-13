@@ -9,6 +9,11 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nvl01"]
 animations = [{
+"frames": [],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_3smsa")
@@ -76,6 +81,11 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 10.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"poweringUp",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4flbx"]
@@ -88,11 +98,10 @@ radius = 110.909874
 collision_mask = 14
 script = ExtResource("1_x3wgy")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=702042035]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=702042035]
 sprite_frames = SubResource("SpriteFrames_nvl01")
-animation = &"idle"
+animation = &"poweringUp"
 autoplay = "idle"
-frame_progress = 0.34863448
 
 [node name="Body" type="CollisionShape2D" parent="." unique_id=952738469]
 position = Vector2(-4.5, 124.5)
