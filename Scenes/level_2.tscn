@@ -1,3 +1,65 @@
 [gd_scene format=3 uid="uid://btn1cal5oxrte"]
 
+[ext_resource type="Script" uid="uid://qv67vlj7frya" path="res://Scenes/level_2.gd" id="1_smnlx"]
+[ext_resource type="Texture2D" uid="uid://dmwxwps4xr26p" path="res://Graphics/Backgrounds/Street_Lvl1.png" id="2_1q6tm"]
+[ext_resource type="Texture2D" uid="uid://dvs1p5xc744gx" path="res://icon.svg" id="2_12fag"]
+[ext_resource type="PackedScene" uid="uid://drdrt8vvp0th8" path="res://Scenes/player.tscn" id="3_12fag"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smnlx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12fag"]
+bg_color = Color(0.05500003, 0.33, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smnlx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_12fag")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="level_2" type="Node2D" unique_id=1586405429]
+script = ExtResource("1_smnlx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26575813]
+position = Vector2(604, -33)
+scale = Vector2(1.3169922, 1.4416667)
+texture = ExtResource("2_1q6tm")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1336403060]
+
+[node name="PowerMeter" type="ProgressBar" parent="CanvasLayer" unique_id=16149863]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_top = 25.0
+offset_right = 124.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_smnlx")
+theme_override_styles/fill = SubResource("StyleBoxFlat_12fag")
+allow_greater = true
+
+[node name="Aura" type="AnimatedSprite2D" parent="." unique_id=998089289]
+position = Vector2(579, 343)
+scale = Vector2(2.9765625, 2.6171875)
+sprite_frames = SubResource("SpriteFrames_smnlx")
+
+[node name="Player" parent="." unique_id=1218912528 instance=ExtResource("3_12fag")]
+position = Vector2(577, 354)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=12873655]
+offset = Vector2(0, -200)
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="Procrastination" type="Timer" parent="." unique_id=1174851393]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="Procrastination" to="." method="_on_procrastination_timeout"]

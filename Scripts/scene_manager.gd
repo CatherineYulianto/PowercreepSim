@@ -2,9 +2,11 @@ extends Node
 
 @onready var current_scene: Node = $CurrentScene
 
+
 var transition_screen: PackedScene = preload("res://Scenes/transition_screen.tscn")
 var Level1 :PackedScene = preload("res://Scenes/level_1.tscn")
 var Level2 :PackedScene = preload("res://Scenes/level_2.tscn")
+var Level3 :PackedScene = preload("res://Scenes/level_2.tscn") #replace with actual level 3 filee
 
 var level_no = Main.level_no
 
@@ -25,6 +27,8 @@ func Lvl_transition():
 		fade_transition(Lvl1_setup)
 	elif level_no == 1:
 		fade_transition(Lvl2_setup)
+	elif level_no == 2:
+		fade_transition(Lvl3_setup)
 
 func Lvl1_setup():
 	current_scene.get_child(0).free()
@@ -32,7 +36,7 @@ func Lvl1_setup():
 	current_scene.add_child(load_level)
 	load_level.connect("diedLvl1", death_screen)
 	load_level.connect("beat_thug", Lvl_transition)
-	$Transitions.queue_free()
+	$Transitions.get_child(0).queue_free()
 
 
 func Lvl2_setup():
@@ -40,10 +44,21 @@ func Lvl2_setup():
 	var load_level = Level2.instantiate() as Node2D
 	current_scene.add_child(load_level)
 	current_scene.connect("diedLvl2", death_screen)
-	$Transitions.queue_free()
+	current_scene.connect("poweredUp", Lvl_transition)
+	$Transitions.get_child(0).queue_free()
+
+func Lvl3_setup():
+	current_scene.get_child(0).queue_free()
+	var load_level = Level3.instantiate() as Node2D
+	current_scene.add_child(load_level)
+	current_scene.connect("diedLvl3", death_screen)
+	current_scene.connect("BeatJod", Lvl_transition)
+	$Transitions.get_child(0).queue_free()
 
 func death_screen():
 	if level_no == 1:
 		print("died 1")
 	elif level_no == 2:
 		print("died 2")
+	elif level_no == 3:
+		print("died3")
