@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 Main="*uid://cmeyjgb71gjix"
 
+[display]
+
+window/size/resizable=false
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")

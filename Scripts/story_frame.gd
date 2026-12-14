@@ -12,6 +12,7 @@ var show_instructions := false
 var x := 0
 
 signal cont_story
+signal level_no_changed_delay
 
 
 # Called when the node enters the scene tree for the first time.
@@ -43,6 +44,11 @@ func _process(_delta: float) -> void:
 			if x < 2:
 				$Frame.texture = scenes[x]
 				x += 1
+				#print("x:",x)
 			else:
 				Main.level_no = 2
-				emit_signal("cont_story")
+				#print("Levelno:", Main.level_no)
+				if Main.level_no == 2:
+					emit_signal("level_no_changed_delay")
+					await level_no_changed_delay
+					emit_signal("cont_story")

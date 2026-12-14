@@ -10,3 +10,4 @@ script = ExtResource("1_jjgbg")
 stream = ExtResource("2_8gbba")
 volume_db = -10.0
 autoplay = true
+parameters/looping = true

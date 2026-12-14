@@ -34,7 +34,7 @@ func Story_transtion():
 	fade_transition(story_frame_setup)
 
 func Lvl_transition():
-	print(level_no)
+	#print("scenemanagerlevelno",level_no)
 	if level_no == 0:
 		fade_transition(story_frame_setup)
 		#print("error1")
@@ -52,7 +52,6 @@ func Lvl1_setup():
 	var load_level = Level1.instantiate() as Node2D
 	load_level.position = Vector2(582,368)
 	current_scene.add_child(load_level)
-	load_level.connect("diedLvl1", death_screen)
 	load_level.connect("beat_thug", Lvl_transition)
 	$Transitions.get_child(0).queue_free()
 

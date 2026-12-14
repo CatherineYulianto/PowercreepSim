@@ -10,7 +10,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if title_pressed == 11:
-		print("rickroll")
+		#print("rickroll")
 		Main.get_child(0).stream = preload("res://Music/nggyu.mp3")
 		Main.get_child(0).playing = true
 		title_pressed = 0

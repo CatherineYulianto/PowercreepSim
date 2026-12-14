@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var thug_health: ProgressBar = $Thug/ThugHealth
 
-signal diedLvl1
+#signal diedLvl1
 signal beat_thug
 
 var rock_scene: PackedScene = preload("res://Scenes/rocks.tscn")
@@ -43,6 +43,6 @@ func _on_rock_thrown_timeout() -> void:
 	elapsedTime += 1
 
 func death_screen(_body):
-	print("died")
+	#print("died")
 	$Player.position = $PlayerSpawn.position
 	#emit_signal("diedLvl1")

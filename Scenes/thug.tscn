@@ -69,6 +69,7 @@ collision_layer = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=347052891]
 sprite_frames = SubResource("SpriteFrames_1sodw")
+autoplay = "default"
 frame_progress = 0.278333
 
 [node name="Label" type="Label" parent="." unique_id=2085286632]
