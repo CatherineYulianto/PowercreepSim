@@ -21,7 +21,7 @@ Main="*uid://cmeyjgb71gjix"
 
 [display]
 
-window/size/resizable=false
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
